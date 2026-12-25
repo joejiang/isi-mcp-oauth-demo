@@ -40,3 +40,4 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: dist/ISI-MCP-OAuth-Demo.exe
+          overwrite_files: false
