@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ISI MCP OAuth Demo Inspector</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="kicker">Local demo · 127.0.0.1 only</p>
+      <h1>ISI MCP OAuth Demo Inspector</h1>
+    </div>
+    <p id="endpoint-badge" class="badge">ISI Markets — Global</p>
+  </header>
+
+  <section class="bar" aria-label="Connection">
+    <div>
+      <p class="label">Endpoint</p>
+      <div id="endpoint-switch" class="segments" role="group" aria-label="ISI endpoint"></div>
+    </div>
+    <div class="redirect">
+      <p class="label">Allowlist this exact value on both authorization servers</p>
+      <div class="copy-row">
+        <input id="redirect-uri" class="uri" type="text" readonly value="">
+        <button id="copy-redirect" class="button" type="button">Copy redirect URI</button>
+      </div>
+      <p id="port-warning" class="warning" hidden></p>
+    </div>
+  </section>
+
+  <p id="issuers" class="issuers"></p>
+  <p id="banner" class="banner" hidden></p>
+
+  <div class="actions">
+    <button id="run-demo" class="button" type="button">Run the demo</button>
+    <button id="reset-flow" class="button secondary" type="button">Reset flow</button>
+  </div>
+
+  <div class="layout">
+    <section class="timeline-wrap" aria-label="OAuth timeline">
+      <div class="section-head">
+        <h2>OAuth timeline</h2>
+        <p id="timeline-badge" class="badge">ISI Markets — Global</p>
+      </div>
+      <ol id="timeline" class="timeline"></ol>
+      <section id="token-panel" class="token-panel" hidden>
+        <h3>Token in memory</h3>
+        <dl class="facts">
+          <div><dt>token_type</dt><dd id="token-type"></dd></div>
+          <div><dt>scopes</dt><dd id="token-scopes"></dd></div>
+          <div><dt>expires</dt><dd id="token-expiry"></dd></div>
+        </dl>
+        <p class="token-line">Token <code id="token-preview"></code></p>
+        <button id="show-token" class="button secondary" type="button">Show token</button>
+      </section>
+    </section>
+
+    <section class="inspector" aria-label="Inspector">
+      <div class="tabs" role="tablist">
+        <button class="tab" type="button" role="tab" aria-selected="true" data-tab="tools">Tools</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="resources">Resources</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="prompts">Prompts</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="rpc">Raw JSON-RPC</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="console">Console</button>
+      </div>
+      <div id="panel-tools" class="panel" role="tabpanel"></div>
+      <div id="panel-resources" class="panel" role="tabpanel" hidden></div>
+      <div id="panel-prompts" class="panel" role="tabpanel" hidden></div>
+      <div id="panel-rpc" class="panel" role="tabpanel" hidden></div>
+      <div id="panel-console" class="panel" role="tabpanel" hidden>
+        <label class="check"><input id="autoscroll" type="checkbox" checked> Autoscroll</label>
+        <pre id="console-log" class="log"></pre>
+      </div>
+    </section>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

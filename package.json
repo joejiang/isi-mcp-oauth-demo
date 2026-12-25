@@ -1,0 +1,13 @@
+{
+  "name": "isi-mcp-oauth-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local demo of OAuth against the ISI Markets MCP endpoints, then an inspector for that server.",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  }
+}

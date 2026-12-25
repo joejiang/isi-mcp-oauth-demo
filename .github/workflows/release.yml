@@ -1,0 +1,42 @@
+name: Release Windows executable
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  windows-exe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.24.0"
+      - name: Bundle and embed
+        run: |
+          set -euo pipefail
+          npm install
+          npx --yes esbuild server.mjs --bundle --platform=node --format=cjs --outfile=dist/app.cjs --external:node:sea
+          cat > dist/sea-config.json <<'EOF'
+          {
+            "main": "dist/app.cjs",
+            "output": "dist/sea-prep.blob",
+            "disableExperimentalSEAWarning": true,
+            "assets": {
+              "public/index.html": "public/index.html",
+              "public/app.js": "public/app.js",
+              "public/style.css": "public/style.css"
+            }
+          }
+          EOF
+          node --experimental-sea-config dist/sea-config.json
+          curl -fsSL -o dist/ISI-MCP-OAuth-Demo.exe "https://nodejs.org/dist/v22.24.0/win-x64/node.exe"
+          npx --yes postject dist/ISI-MCP-OAuth-Demo.exe NODE_SEA_BLOB dist/sea-prep.blob --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2
+          sha256sum dist/ISI-MCP-OAuth-Demo.exe
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/ISI-MCP-OAuth-Demo.exe
